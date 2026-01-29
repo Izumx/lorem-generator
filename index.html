@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lorem Ipsum Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col items-center py-10">
+    <h1 class="text-3xl font-bold text-green-700 mb-8 tracking-wide">
+        Lorem Ipsum Generator
+    </h1>
+
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-2xl border-t-4 border-white">
+        <div class="space-y-6">
+            <div>
+                <div class="flex justify-between items-end mb-1">
+                    <label for="paragraphs" class="font-bold text-gray-700">Paragraphs:</label>
+                    <span id="paragraphs-val" class="font-bold text-gray-800">1</span>
+                </div>
+                <input type="range" id="paragraphs" min="1" max="100" value="1"
+                    class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer border border-gray-300" />
+            </div>
+
+            <div>
+                <div class="flex justify-between items-end mb-1">
+                    <label for="words" class="font-bold text-gray-700">Words per Paragraph:</label>
+                    <span id="words-val" class="font-bold text-gray-800">10</span>
+                </div>
+                <input type="range" id="words" min="1" max="100" value="10"
+                    class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer border border-gray-300" />
+            </div>
+
+            <div>
+                <label for="tag" class="font-bold text-gray-700 block mb-2">Tag:</label>
+                <div class="relative">
+                    <input type="text" id="tag" value="<p>"
+                        class="w-full p-3 border border-gray-200 rounded-lg bg-gray-50 text-gray-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all" />
+                </div>
+            </div>
+
+            <div>
+                <label class="font-bold text-gray-700 block mb-2">Include HTML:</label>
+                <select id="include-html"
+                    class="w-full p-3 border border-gray-200 rounded-lg bg-gray-50 text-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <button id="generate-btn"
+                class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-4 rounded shadow transition-colors text-lg">
+                Generate Lorem Ipsum
+            </button>
+
+            <div class="relative">
+                <textarea id="output" rows="6" readonly
+                    class="w-full p-4 border-2 border-pink-500 rounded-lg focus:outline-none resize-none bg-white shadow-sm font-mono text-sm"
+                    placeholder="Generated text will appear here..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
